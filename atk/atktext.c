@@ -722,12 +722,14 @@ atk_text_get_character_extents (AtkText *text,
   iface = ATK_TEXT_GET_IFACE (text);
 
   if (iface->get_character_extents)
-    (*(iface->get_character_extents)) (text, offset, real_x, real_y, real_width, real_height, coords);
-
-  if (*real_width <0)
     {
-      *real_x = *real_x + *real_width;
-      *real_width *= -1;
+      (*(iface->get_character_extents)) (text, offset, real_x, real_y, real_width, real_height, coords);
+
+      if (*real_width < 0)
+        {
+          *real_x = *real_x + *real_width;
+          *real_width *= -1;
+        }
     }
 }
 
