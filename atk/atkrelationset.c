@@ -79,11 +79,11 @@ atk_relation_set_class_init (AtkRelationSetClass *klass)
 }
 
 /**
- * atk_relation_set_new:
+ * atk_relation_set_new: (constructor)
  * 
  * Creates a new empty relation set.
  * 
- * Returns: a new #AtkRelationSet 
+ * Returns: (transfer full): a new #AtkRelationSet 
  **/
 AtkRelationSet*
 atk_relation_set_new (void)
@@ -240,7 +240,7 @@ atk_relation_set_get_n_relations (AtkRelationSet *set)
  *
  * Determines the relation at the specified position in the relation set.
  *
- * Returns: (transfer none): a #AtkRelation, which is the relation at
+ * Returns: (transfer none) (nullable): a #AtkRelation, which is the relation at
  * position i in the set.
  **/
 AtkRelation*
@@ -270,7 +270,7 @@ atk_relation_set_get_relation (AtkRelationSet *set,
  *
  * Finds a relation that matches the specified type.
  *
- * Returns: (transfer none): an #AtkRelation, which is a relation matching the
+ * Returns: (transfer none) (nullable): an #AtkRelation, which is a relation matching the
  * specified type.
  **/
 AtkRelation*

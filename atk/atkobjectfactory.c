@@ -72,7 +72,7 @@ atk_object_factory_class_init (AtkObjectFactoryClass *klass)
 }
 
 /**
- * atk_object_factory_create_accessible:
+ * atk_object_factory_create_accessible: constructor
  * @factory: The #AtkObjectFactory associated with @obj's
  * object type
  * @obj: a #GObject 

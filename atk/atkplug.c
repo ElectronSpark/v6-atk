@@ -116,7 +116,7 @@ atk_component_interface_init (AtkComponentIface *iface)
 }
 
 /**
- * atk_plug_new:
+ * atk_plug_new: (constructor)
  *
  * Creates a new #AtkPlug instance.
  *
@@ -174,7 +174,7 @@ atk_plug_set_child (AtkPlug *plug, AtkObject *child)
  * loaded) and pass the value to the process implementing the
  * #AtkSocket, so it could embed the plug.
  *
- * Returns: the unique ID for the plug
+ * Returns: (transfer full): the unique ID for the plug
  *
  * Since: 1.30
  **/

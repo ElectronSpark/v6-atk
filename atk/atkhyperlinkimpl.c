@@ -84,7 +84,7 @@ atk_hyperlink_impl_get_type (void)
  *
  * Gets the hyperlink associated with this object.
  *
- * Returns: (transfer full):  an AtkHyperlink object which points to this
+ * Returns: (transfer full) (nullable): an AtkHyperlink object which points to this
  * implementing AtkObject.
  *
  * Since: 1.12

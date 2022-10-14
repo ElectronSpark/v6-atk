@@ -77,11 +77,11 @@ atk_state_set_class_init (AtkStateSetClass *klass)
 }
 
 /**
- * atk_state_set_new:
+ * atk_state_set_new: (constructor)
  * 
  * Creates a new empty state set.
  * 
- * Returns: a new #AtkStateSet 
+ * Returns: (transfer full): a new #AtkStateSet 
  **/
 AtkStateSet*
 atk_state_set_new (void)
@@ -284,7 +284,7 @@ atk_state_set_remove_state (AtkStateSet  *set,
  * Constructs the intersection of the two sets, returning %NULL if the
  * intersection is empty.
  *
- * Returns: (transfer full): a new #AtkStateSet which is the intersection of
+ * Returns: (transfer full) (nullable): a new #AtkStateSet which is the intersection of
  * the two sets.
  **/
 AtkStateSet*
@@ -354,7 +354,7 @@ atk_state_set_or_sets (AtkStateSet  *set,
  * The set returned by this operation contains the states in exactly
  * one of the two sets.
  *
- * Returns: (transfer full): a new #AtkStateSet which contains the states
+ * Returns: (transfer full) (nullable): a new #AtkStateSet which contains the states
  * which are in exactly one of the two sets.
  **/
 AtkStateSet*

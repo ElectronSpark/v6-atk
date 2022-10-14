@@ -784,7 +784,7 @@ atk_text_get_run_attributes (AtkText          *text,
 }
 
 /**
- * atk_text_get_default_attributes:
+ * atk_text_get_default_attributes: (constructor)
  *@text: an #AtkText
  *
  *Creates an #AtkAttributeSet which consists of the default values of
@@ -904,7 +904,7 @@ atk_text_get_n_selections (AtkText *text)
  *
  * Gets the text from the specified selection.
  *
- * Returns: a newly allocated string containing the selected text. Use g_free()
+ * Returns: (transfer full): a newly allocated string containing the selected text. Use g_free()
  *          to free the returned string.
  **/
 gchar*
@@ -1132,7 +1132,7 @@ atk_text_get_range_extents (AtkText          *text,
  *
  * Since: 1.3
  *
- * Returns: (array zero-terminated=1): Array of AtkTextRange. The last
+ * Returns: (transfer none) (array zero-terminated=1): Array of AtkTextRange. The last
  *          element of the array returned by this function will be NULL.
  **/
 AtkTextRange**
@@ -1209,7 +1209,7 @@ atk_text_attribute_register (const gchar *name)
  *
  * Gets the name corresponding to the #AtkTextAttribute
  *
- * Returns: a string containing the name; this string should not be freed
+ * Returns: (transfer none): a string containing the name; this string should not be freed
  **/
 const gchar*
 atk_text_attribute_get_name (AtkTextAttribute attr)
@@ -1304,7 +1304,7 @@ atk_text_attribute_for_name (const gchar *name)
  *
  * Gets the value for the index of the #AtkTextAttribute
  *
- * Returns: (nullable): a string containing the value; this string
+ * Returns: (transfer none) (nullable): a string containing the value; this string
  * should not be freed; %NULL is returned if there are no values
  * maintained for the attr value.
  **/

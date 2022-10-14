@@ -238,7 +238,7 @@ atk_table_base_init (gpointer *g_class)
  * Get a reference to the table cell at @row, @column. This cell
  * should implement the interface #AtkTableCell
  *
- * Returns: (transfer full): an #AtkObject representing the referred
+ * Returns: (transfer full) (nullable): an #AtkObject representing the referred
  * to accessible
  **/
 AtkObject*
@@ -406,7 +406,7 @@ atk_table_get_n_columns (AtkTable *table)
  *
  * Gets the description text of the specified @column in the table
  *
- * Returns: a gchar* representing the column description, or %NULL
+ * Returns: (transfer none) (nullable): a gchar* representing the column description, or %NULL
  * if value does not implement this interface.
  **/
 const gchar*
@@ -511,7 +511,7 @@ atk_table_get_n_rows (AtkTable *table)
  *
  * Gets the description text of the specified row in the table
  *
- * Returns: (nullable): a gchar* representing the row description, or
+ * Returns: (transfer none) (nullable): a gchar* representing the row description, or
  * %NULL if value does not implement this interface.
  **/
 const gchar*
