@@ -35,7 +35,7 @@
 
 static void atk_util_class_init (AtkUtilClass *klass);
 
-static AtkObject *previous_focus_object = NULL;
+static GWeakRef previous_focus_object_weak_ref;
 
 typedef struct _AtkUtilListenerInfo AtkUtilListenerInfo;
 struct _AtkUtilListenerInfo
@@ -206,23 +206,23 @@ void
 atk_focus_tracker_notify (AtkObject       *object)
 {
   FocusTracker *item;
+  AtkObject *ref;
   guint i;
 
   if (trackers == NULL)
     return;
 
-  if (object == previous_focus_object)
+  ref = g_weak_ref_get (&previous_focus_object_weak_ref);
+  if (ref != NULL)
+    g_object_unref (G_OBJECT (ref));
+
+  if (object == ref)
     return;
   else
     {
-      if (previous_focus_object)
-        g_object_unref (previous_focus_object);
-
-      previous_focus_object = object;
+      g_weak_ref_set (&previous_focus_object_weak_ref, object);
       if (object)
         {
-          g_object_ref (object);
-
           for (i = 0; i < trackers->len; i++)
             {
               item = &g_array_index (trackers, FocusTracker, i);
@@ -230,7 +230,6 @@ atk_focus_tracker_notify (AtkObject       *object)
               item->func (object);
             }
         }
-    
     }
 }
 
@@ -516,7 +515,13 @@ atk_get_root (void)
 AtkObject*
 atk_get_focus_object (void)
 {
-  return previous_focus_object;
+  AtkObject *object;
+
+  object = g_weak_ref_get (&previous_focus_object_weak_ref);
+  if (object != NULL)
+    g_object_unref (object);
+
+  return object;
 }
 
 /**
