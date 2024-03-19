@@ -96,7 +96,7 @@ atk_streamable_content_get_n_mime_types (AtkStreamableContent *streamable)
  * Gets the character string of the specified mime type. The first mime
  * type is at position 0, the second at position 1, and so on.
  *
- * Returns: a gchar* representing the specified mime type; the caller
+ * Returns: (transfer none): a gchar* representing the specified mime type; the caller
  * should not free the character string.
  **/
 const gchar*
@@ -158,7 +158,7 @@ atk_streamable_content_get_stream (AtkStreamableContent *streamable,
  * Note that it is possible for get_uri to return NULL but for
  * get_stream to work nonetheless, since not all GIOChannels connect to URIs.
  *
- * Returns: (nullable): Returns a string representing a URI, or %NULL
+ * Returns: (transfer none) (nullable): Returns a string representing a URI, or %NULL
  * if no corresponding URI can be constructed.
  *
  * Since: 1.12

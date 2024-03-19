@@ -67,7 +67,7 @@ atk_image_get_type (void)
  *
  * Get a textual description of this image.
  *
- * Returns: a string representing the image description
+ * Returns: (transfer none) (nullable): a string representing the image description
  **/
 const gchar*
 atk_image_get_image_description (AtkImage *image)
@@ -220,7 +220,7 @@ atk_image_get_image_position (AtkImage *image,
  *
  * Since: 1.12
  *
- * Returns: (nullable): a string corresponding to the POSIX
+ * Returns: (transfer none) (nullable): a string corresponding to the POSIX
  *   `LC_MESSAGES` locale used by the image description, or
  *   %NULL if the image does not specify a locale.
  *

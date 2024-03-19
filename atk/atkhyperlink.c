@@ -219,7 +219,7 @@ atk_hyperlink_real_get_property (GObject    *object,
  *
  * Multiple anchors are primarily used by client-side image maps.
  *
- * Returns: a string specifying the URI 
+ * Returns: (transfer full) (nullable): a string specifying the URI 
  **/
 gchar*
 atk_hyperlink_get_uri (AtkHyperlink *link,
@@ -248,7 +248,7 @@ atk_hyperlink_get_uri (AtkHyperlink *link,
  * 
  * Multiple anchors are primarily used by client-side image maps.
  *
- * Returns: (transfer none): an #AtkObject associated with this hyperlinks
+ * Returns: (transfer none) (nullable): an #AtkObject associated with this hyperlinks
  * i-th anchor
  **/
 AtkObject*

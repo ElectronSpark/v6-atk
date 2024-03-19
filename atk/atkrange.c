@@ -42,7 +42,7 @@ struct _AtkRange {
 };
 
 /**
- * atk_range_copy:
+ * atk_range_copy: (constructor)
  * @src: #AtkRange to copy
  *
  * Returns a new #AtkRange that is a exact copy of @src
@@ -85,7 +85,7 @@ G_DEFINE_BOXED_TYPE (AtkRange, atk_range, atk_range_copy,
 
 
 /**
- * atk_range_new:
+ * atk_range_new: (constructor)
  * @lower_limit: inferior limit for this range
  * @upper_limit: superior limit for this range
  * @description: human readable description of this range.
@@ -158,7 +158,7 @@ atk_range_get_upper_limit (AtkRange *range)
  *
  * Since: 2.12
  *
- * Returns: the human-readable description of @range
+ * Returns: (transfer none) (nullable): the human-readable description of @range
  */
 const gchar*
 atk_range_get_description  (AtkRange *range)

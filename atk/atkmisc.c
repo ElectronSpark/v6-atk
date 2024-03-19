@@ -139,7 +139,7 @@ AtkMisc *atk_misc_instance = NULL;
  *
  * Deprecated: Since 2.12.
  *
- * Returns: The singleton instance of AtkMisc for this application.
+ * Returns: (transfer none): The singleton instance of AtkMisc for this application.
  *
  **/
 const AtkMisc *

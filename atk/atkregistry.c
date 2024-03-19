@@ -250,7 +250,7 @@ atk_registry_get_factory (AtkRegistry *registry,
 }
 
 /**
- * atk_get_default_registry:
+ * atk_get_default_registry: (constructor)
  *
  * Gets a default implementation of the #AtkObjectFactory/type
  * registry.

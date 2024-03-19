@@ -725,7 +725,7 @@ atk_implementor_get_type (void)
  *
  * Gets the accessible name of the accessible.
  *
- * Returns: a character string representing the accessible name of the object.
+ * Returns: (transfer none): a character string representing the accessible name of the object.
  **/
 const gchar*
 atk_object_get_name (AtkObject *accessible)
@@ -747,7 +747,7 @@ atk_object_get_name (AtkObject *accessible)
  *
  * Gets the accessible description of the accessible.
  *
- * Returns: a character string representing the accessible description
+ * Returns: (transfer none): a character string representing the accessible description
  * of the accessible.
  *
  **/
@@ -778,7 +778,7 @@ atk_object_get_description (AtkObject *accessible)
  * If you are only interested on the parent assigned with
  * atk_object_set_parent(), use atk_object_peek_parent().
  *
- * Returns: (transfer none): an #AtkObject representing the accessible
+ * Returns: (transfer none) (nullable): an #AtkObject representing the accessible
  * parent of the accessible
  **/
 AtkObject*
@@ -807,7 +807,7 @@ atk_object_get_parent (AtkObject *accessible)
  * to be exposed to accessible tools. See atk_object_get_parent() for
  * further reference.
  *
- * Returns: (transfer none): an #AtkObject representing the accessible
+ * Returns: (transfer none) (nullable): an #AtkObject representing the accessible
  * parent of the accessible if assigned
  **/
 AtkObject*
@@ -848,7 +848,7 @@ atk_object_get_n_accessible_children (AtkObject *accessible)
  * The accessible children are 0-based so the first accessible child is
  * at index 0, the second at index 1 and so on.
  *
- * Returns: (transfer full): an #AtkObject representing the specified
+ * Returns: (transfer full) (nullable): an #AtkObject representing the specified
  * accessible child of the accessible.
  **/
 AtkObject*
@@ -1575,7 +1575,7 @@ atk_object_notify (GObject     *obj,
  *
  * Gets the description string describing the #AtkRole @role.
  *
- * Returns: the string describing the AtkRole
+ * Returns: (transfer none) (nullable): the string describing the AtkRole
  */
 const gchar*
 atk_role_get_name (AtkRole role)
@@ -1597,7 +1597,7 @@ atk_role_get_name (AtkRole role)
  *
  * Gets the localized description string describing the #AtkRole @role.
  *
- * Returns: the localized string describing the AtkRole
+ * Returns: (transfer none): the localized string describing the AtkRole
  **/
 const gchar*
 atk_role_get_localized_name (AtkRole role)
@@ -1622,7 +1622,7 @@ atk_object_real_get_object_locale (AtkObject *object)
  *
  * Since: 2.8
  *
- * Returns: a UTF-8 string indicating the POSIX-style LC_MESSAGES
+ * Returns: (transfer none): a UTF-8 string indicating the POSIX-style LC_MESSAGES
  *          locale of @accessible.
  **/
 const gchar*
@@ -1751,8 +1751,8 @@ atk_object_remove_relationship (AtkObject       *object,
  *
  * Since: 2.34
  *
- * Returns: a character string representing the accessible id of the object, or
- * NULL if no such string was set.
+ * Returns: (transfer none) (nullable): a character string representing the
+ * accessible id of the object, or NULL if no such string was set.
  **/
 const gchar*
 atk_object_get_accessible_id (AtkObject *accessible)
