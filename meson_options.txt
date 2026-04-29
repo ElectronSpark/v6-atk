@@ -6,3 +6,7 @@ option('introspection',
        description: 'Whether to build introspection files',
        type: 'boolean',
        value: true)
+option('build-tests',
+       description: 'Build ATK test executables',
+       type: 'boolean',
+       value: true)
