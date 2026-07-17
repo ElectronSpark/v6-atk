@@ -110,9 +110,7 @@ root_inc = include_directories('.')
 atk_inc = include_directories('atk')
 
 subdir('atk')
-if get_option('build-tests')
-  subdir('tests')
-endif
+subdir('tests')
 subdir('po')
 
 if get_option('docs')
